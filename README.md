@@ -62,7 +62,7 @@ Procedure for Executing the Program
 # TCP Program 
 
 # Server 
-
+```
 import socket 
 server = socket.socket(socket.AF_INET, socket.SOCK_STREAM) 
 server.bind(("localhost", 5000)) 
@@ -75,9 +75,9 @@ print("Client:", data)
 conn.send("Hello from TCP Server".encode()) 
 conn.close() 
 server.close() 
-
+```
 # Client 
-
+```
 import socket 
 client = socket.socket(socket.AF_INET, socket.SOCK_STREAM) 
 client.connect(("localhost", 5000)) 
@@ -85,11 +85,11 @@ client.send("Hello from TCP Client".encode())
 data = client.recv(1024).decode() 
 print("Server:", data) 
 client.close() 
-
+```
 # UDP Program 
 
 # Server 
-
+```
 import socket 
 server = socket.socket(socket.AF_INET, socket.SOCK_DGRAM) 
 server.bind(("localhost", 5001)) 
@@ -97,16 +97,17 @@ print("Waiting for message...")
 data, addr = server.recvfrom(1024) 
 print("Client:", data.decode()) 
 server.sendto("Hello from UDP Server".encode(), addr) 
-server.close() 
-Client 
-
+server.close()
+```
+# Client 
+```
 import socket 
 client = socket.socket(socket.AF_INET, socket.SOCK_DGRAM) 
 client.sendto("Hello from UDP Client".encode(), ("localhost", 5001)) 
 data, addr = client.recvfrom(1024) 
 print("Server:", data.decode()) 
 client.close()
-
+```
 # Output:
 <img width="1119" height="137" alt="image" src="https://github.com/user-attachments/assets/1ed2462c-7f77-4deb-82c0-9f74032614c9" />
 <img width="931" height="119" alt="image" src="https://github.com/user-attachments/assets/39df53e5-a453-46db-9631-c04250f89c9d" />
